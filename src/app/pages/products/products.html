@@ -1,0 +1,37 @@
+<div class="products-container">
+    <div class="header-section">
+        <h1>Our Exclusive Collection</h1>
+        <p>Browse premium products selected just for you</p>
+    </div>
+
+    @if (isLoading()) {
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading collection...</p>
+        </div>
+    } @else {
+        <div class="products-grid">
+            @for (product of products(); track product.id) {
+                <div class="product-card">
+                    <div class="image-wrapper">
+                        <img [src]="product.image" [alt]="product.title" [title]="product.title" loading="lazy">
+                        <span class="category-badge">{{ product.category }}</span>
+                    </div>
+                    <div class="content">
+                        <h3 class="title" title="{{product.title}}">{{ product.title }}</h3>
+                        <p class="description">{{ product.description }}</p>
+                        <div class="footer">
+                            <span class="price">{{ product.price | currency }}</span>
+                            <button 
+                                (click)="addToCart(product)" 
+                                class="add-btn"
+                                [class.added]="cartService.isProductAdded(product.id)">
+                                {{ cartService.isProductAdded(product.id) ? 'Added' : 'Add to Cart' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

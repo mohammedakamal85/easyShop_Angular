@@ -1,0 +1,73 @@
+<div class="cart-container">
+    @if (cartService.checkoutMessage()) {
+        <div class="checkout-message">
+            {{ cartService.checkoutMessage() }}
+        </div>
+    }
+    
+    @if (cartService.cartItems().length === 0) {
+        <div class="empty-cart">
+            <div class="empty-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added any items yet.</p>
+            <a routerLink="/products" class="shop-btn">Start Shopping</a>
+        </div>
+    } @else {
+        <h1 class="page-title">Shopping Cart ({{ cartService.itemCount() }} items)</h1>
+        
+        <div class="cart-layout">
+            <div class="cart-items">
+                @for (item of cartService.cartItems(); track item.id) {
+                    <div class="cart-item">
+                        <div class="item-img">
+                            <img [src]="item.image" [alt]="item.title">
+                        </div>
+                        <div class="item-details">
+                            <div class="item-header">
+                                <h3>{{ item.title }}</h3>
+                                <button class="remove-btn" (click)="cartService.removeFromCart(item.id)" title="Remove item">
+                                    &times;
+                                </button>
+                            </div>
+                            <p class="category">{{ item.category }}</p>
+                            <div class="item-footer">
+                                <div class="qty-control">
+                                    <button (click)="cartService.updateQuantity(item.id, item.quantity - 1)" [disabled]="item.quantity <= 1">-</button>
+                                    <span>{{ item.quantity }}</span>
+                                    <button (click)="cartService.updateQuantity(item.id, item.quantity + 1)">+</button>
+                                </div>
+                                <div class="item-price">
+                                    {{ item.price * item.quantity | currency }}
+                                    <span class="unit-price">({{ item.price | currency }} each)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>{{ cartService.totalPrice() | currency }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping Estimate</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax Estimate</span>
+                    <span>{{ cartService.totalPrice() * 0.1 | currency }}</span>
+                </div>
+                <div class="divider"></div>
+                <div class="summary-row total">
+                    <span>Order Total</span>
+                    <span>{{ cartService.totalPrice() * 1.1 | currency }}</span>
+                </div>
+                
+                <button class="checkout-btn" (click)="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    }
+</div>

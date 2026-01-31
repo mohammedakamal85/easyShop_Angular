@@ -1,0 +1,114 @@
+<div class="home-container">
+  <!-- Carousel Section -->
+  <section class="hero-section">
+    <div class="carousel-container">
+      @for (img of images; track $index) {
+        <div class="carousel-slide" [class.active]="$index === currentIndex()">
+          <img [src]="img" [alt]="'Hero Slide ' + ($index + 1)">
+          <div class="hero-overlay">
+            <div class="hero-content">
+              <h1>Elevate Your Lifestyle</h1>
+              <p>Discover our curated collection of premium products.</p>
+              <button class="cta-btn" routerLink="/products"><span>Shop Now</span></button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    
+    <div class="carousel-dots">
+      @for (img of images; track $index) {
+        <span class="dot" 
+              [class.active]="$index === currentIndex()"
+              (click)="currentIndex.set($index)"></span>
+      }
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="featured-section">
+    <div class="section-header">
+      <h2>Trending Now</h2>
+      <p>Our most popular picks for the season</p>
+    </div>
+
+    <div class="products-grid">
+      @for (product of products(); track product.id) {
+        <div class="product-card">
+          <div class="image-wrapper">
+            <img [src]="product.image" [alt]="product.title" [title]="product.title" loading="lazy">
+            <span class="category-badge">{{ product.category }}</span>
+          </div>
+          <div class="content">
+            <h3 class="title" [title]="product.title">{{ product.title }}</h3>
+            <p class="description">{{ product.description }}</p>
+            <div class="card-footer">
+              <span class="price">{{ product.price | currency }}</span>
+              <button 
+                (click)="addToCart(product)" 
+                class="add-btn"
+                [class.added]="cartService.isProductAdded(product.id)">
+                {{ cartService.isProductAdded(product.id) ? 'Added' : 'Add to Cart' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    
+    <div class="view-all-container">
+      <button class="view-all-btn" routerLink="/products">View Full Collection</button>
+    </div>
+  </section>
+
+  <!-- Gift Section -->
+  <section class="gift-section">
+    <div class="gift-container">
+      <div class="gift-content">
+        <h2>Special Offer</h2>
+        <h3>Free Premium Gift Box</h3>
+        <p>Receive our signature gift packaging with any purchase over $100. Perfect for surprises.</p>
+        <button class="gift-btn" routerLink="/products">Order Now</button>
+      </div>
+      <div class="gift-visual">
+        <div class="floating-box">
+          <div class="box-body"></div>
+          <div class="box-ribbon-v"></div>
+          <div class="box-ribbon-h"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-grid">
+      <div class="about-image-wrapper">
+        <img [src]="about_img" alt="About easyShop">
+        <div class="experience-badge">
+          <span class="number">10+</span>
+          <span class="text">Years of Quality</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="subtitle">Our Story</span>
+        <h2>Redefining Online Shopping</h2>
+        <p>At easyShop, we believe that luxury shouldn't be complicated. We curate the finest products from around the globe, ensuring that every item you receive meets our rigorous standards of quality and aesthetics.</p>
+        <div class="features">
+          <div class="feature">
+            <span class="icon">✨</span>
+            <span>Premium Quality</span>
+          </div>
+          <div class="feature">
+            <span class="icon">🚀</span>
+            <span>Fast Delivery</span>
+          </div>
+          <div class="feature">
+            <span class="icon">💎</span>
+            <span>Authentic Brands</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

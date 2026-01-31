@@ -1,0 +1,34 @@
+<div class="profile-container">
+  @if (authService.user(); as user) {
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <img [src]="user.profilePicture" alt="Profile Picture">
+      </div>
+      <div class="profile-info">
+        <h1>{{ user.username }}</h1>
+        <p>{{ user.email }}</p>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-section">
+        <h2>Purchase History</h2>
+        <div class="purchase-list">
+          @for (purchase of user.purchaseHistory; track $index) {
+            <div class="purchase-item">
+              <div class="purchase-details">
+                <h3>{{ purchase.product }}</h3>
+                <p class="purchase-date">{{ purchase.date }}</p>
+              </div>
+              <div class="purchase-amount">{{ purchase.amount | currency }}</div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  }
+</div>

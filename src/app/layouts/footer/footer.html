@@ -1,0 +1,27 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <span class="logo">easyShop</span>
+      <p class="tagline">Premium shopping experience redefining elegance.</p>
+    </div>
+
+    <div class="footer-clock">
+      <div class="time-display">{{ now() | date:'HH:mm:ss' }}</div>
+      <div class="date-display">
+        <span>{{ now() | date:'EEEE' }}</span>
+        <span class="divider">|</span>
+        <span>{{ now() | date:'mediumDate' }}</span>
+      </div>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>support@easyshop.com</p>
+      <p>+20 100 000 0000</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ now() | date:'yyyy' }} easyShop. All rights reserved.</p>
+  </div>
+</footer>
